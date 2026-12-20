@@ -1,7 +1,7 @@
 import './globals.css';
 import { connection } from 'next/server';
 import { Space_Grotesk, JetBrains_Mono } from 'next/font/google';
-
+import { Analytics } from '@vercel/analytics/next';
 const sans = Space_Grotesk({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
 
@@ -22,6 +22,7 @@ export default async function RootLayout({ children }) {
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <body>{children}</body>
+      <Analytics/>
     </html>
   );
 }
